@@ -1,0 +1,14 @@
+server:
+  retention: 2d
+  global:
+    scrape_interval: 1s
+    evaluation_interval: 1s
+
+alertmanager:
+  enabled: true
+
+kubeStateMetrics:
+  enabled: true
+
+nodeExporter:
+  enabled: true

@@ -1,0 +1,17 @@
+name: aws-track
+on:
+  push:
+    branches: ["**"]
+permissions: write-all
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Terraform apply
+        run: |
+          cd tracks/aws/iac/terraform
+          terraform init
+          terraform apply -auto-approve
+      - name: Deploy k8s
+        run: kubectl apply -f tracks/aws/k8s/deployment-api.yaml
